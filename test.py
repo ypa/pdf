@@ -1,15 +1,29 @@
 from langchain.chat_models import ChatOpenAI
 from langchain.prompts import ChatPromptTemplate
+from langchain.chains import LLMChain
+from langchain.callbacks.base import BaseCallbackHandler
 from dotenv import load_dotenv
 
 load_dotenv()
 
-chat = ChatOpenAI(streaming=True)
+class StreamingHandler(BaseCallbackHandler):
+    def on_llm_new_token(self, token, **kwargs):
+        print(token)
+
+chat = ChatOpenAI(
+    streaming=True,
+    callbacks=[StreamingHandler()]
+)
 
 prompt = ChatPromptTemplate.from_messages([
     ("human", "{content}")
 ])
-messages = prompt.format_messages(content="tell me a joke")
+chain = LLMChain(llm=chat, prompt=prompt)
+output = chain.stream("tell mea joke")
+for message in output:
+    print(message)
 
-for message in chat.stream(messages):
-    print(message.content)
+# messages = prompt.format_messages(content="tell me a joke")
+
+# for message in chat.stream(messages):
+#    print(message.content)
