@@ -1,22 +1,18 @@
 # First Time Setup
 
-## Using Pipenv [Recommended]
+## Using uv [Recommended]
 
 ```
-# Install dependencies
-pipenv install
-
-# Create a virtual environment
-pipenv shell
+# Install dependencies and create the virtual environment
+uv sync
 
 # Initialize the database
-flask --app app.web init-db
-
+uv run flask --app app.web init-db
 ```
 
 ## Using Venv [Optional]
 
-These instructions are included if you wish to use venv to manage your evironment and dependencies instead of Pipenv.
+These instructions are included if you wish to use venv to manage your evironment and dependencies instead of uv.
 
 ```
 # Create the venv virtual environment
@@ -35,7 +31,7 @@ pip install -r requirements.txt
 flask --app app.web init-db
 ```
 
-# Running the app [Pipenv]
+# Running the app [uv]
 
 There are three separate processes that need to be running for the app to work: the server, the worker, and Redis.
 
@@ -45,30 +41,18 @@ Commands to start each are listed below. If you need to stop them, select the te
 
 ### To run the Python server
 
-Open a new terminal window and create a new virtual environment:
+Open a new terminal window and run:
 
 ```
-pipenv shell
-```
-
-Then:
-
-```
-inv dev
+uv run inv dev
 ```
 
 ### To run the worker
 
-Open a new terminal window and create a new virtual environment:
+Open a new terminal window and run:
 
 ```
-pipenv shell
-```
-
-Then:
-
-```
-inv devworker
+uv run inv devworker
 ```
 
 ### To run Redis
@@ -79,21 +63,15 @@ redis-server
 
 ### To reset the database
 
-Open a new terminal window and create a new virtual environment:
+Open a new terminal window and run:
 
 ```
-pipenv shell
-```
-
-Then:
-
-```
-flask --app app.web init-db
+uv run flask --app app.web init-db
 ```
 
 # Running the app [Venv]
 
-_These instructions are included if you wish to use venv to manage your evironment and dependencies instead of Pipenv._
+_These instructions are included if you wish to use venv to manage your evironment and dependencies instead of uv._
 
 There are three separate processes that need to be running for the app to work: the server, the worker, and Redis.
 
